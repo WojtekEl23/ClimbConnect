@@ -1,6 +1,8 @@
 **Mobile Development 2023/24 Portfolio**
 # Overview
 
-Student ID: `your id here`
+Student ID: `22005519`
 
 _Complete the information above and then write your 200 word overview below.__
+
+My objective is to create a social media application for outdoor bouldering. Bouldering has become a growing trend, with people of all age ranges starting to climb religiously. Many younger climbers are intimidated about posting anything bouldering-related, like their projects or beta they may have found on a route they attempted. I am creating this application to provide a safe space catering specifically to the needs and interests of outdoor climbers. By offering a dedicated space for climbers to connect and share their passion, my application will foster a sense of belonging within the community. It will also serve as a valuable resource for climbers to exchange information, insights, and recommendations. This could include gear they have tried out, outdoor spots they have discovered, and graded routes for others to attempt. Features will include the ability to create a personal profile containing your posts, profile picture, and any information regarding bouldering experience. Users can post pictures of anything bouldering-related, with the option to share an outdoor bouldering location of a route they want to recommend. Additionally, there will be a friends list and notification center where users can view any posts from friends they may have missed.
