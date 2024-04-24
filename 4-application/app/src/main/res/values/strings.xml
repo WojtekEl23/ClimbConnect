@@ -1,3 +1,4 @@
 <resources>
-    <string name="app_name">mob-dev-portfolio</string>
+    <string name="app_name">ClimbConnect</string>
+    <string name="dashboard_title">Finder</string>
 </resources>
