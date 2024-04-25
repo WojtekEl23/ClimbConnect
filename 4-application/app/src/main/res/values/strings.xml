@@ -1,4 +1,9 @@
 <resources>
     <string name="app_name">ClimbConnect</string>
     <string name="dashboard_title">Finder</string>
+    <string name="gym_finder_btn">Gyms Near Me</string>
+    <string name="welcome_message">Welcome to your Climbing Companion!</string>
+    <string name="Home_Fragment">Home</string>
+    <string name="Timer_Fragment">Timer</string>
+    <string name="NoteBook_Fragment">Notebook</string>
 </resources>
