@@ -17,6 +17,14 @@
         android:padding="16dp"
         android:layout_marginTop="16dp" />
 
+    <TextView
+        android:id="@+id/location_status_text_view"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Location status will appear here."
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="20dp" />
+
 
     <!-- Map container -->
     <FrameLayout
@@ -40,7 +48,7 @@
 
     <!-- Button under the map -->
     <Button
-        android:id="@+id/under_map_button"
+        android:id="@+id/location_button"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/gym_finder_btn"

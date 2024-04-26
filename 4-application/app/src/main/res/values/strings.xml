@@ -6,4 +6,6 @@
     <string name="Home_Fragment">Home</string>
     <string name="Timer_Fragment">Timer</string>
     <string name="NoteBook_Fragment">Notebook</string>
+    <string name="Schedule_Fragment">Schedule</string>
+
 </resources>
