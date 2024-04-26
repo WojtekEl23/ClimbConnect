@@ -7,5 +7,7 @@
     <string name="Timer_Fragment">Timer</string>
     <string name="NoteBook_Fragment">Notebook</string>
     <string name="Schedule_Fragment">Schedule</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
 
 </resources>

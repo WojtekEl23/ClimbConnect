@@ -18,6 +18,7 @@ class MainActivity : AppCompatActivity(), OnMapReadyCallback {
     private lateinit var permissionsHandler: PermissionsHandler
     private lateinit var locationStatusTextView: TextView
 
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
