@@ -17,15 +17,6 @@
         android:padding="16dp"
         android:layout_marginTop="16dp" />
 
-    <TextView
-        android:id="@+id/location_status_text_view"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Location status will appear here."
-        android:layout_centerHorizontal="true"
-        android:layout_marginTop="20dp" />
-
-
     <!-- Map container -->
     <FrameLayout
         android:id="@+id/map_container"
@@ -33,18 +24,25 @@
         android:layout_height="300dp"
         android:layout_below="@id/welcome_message"
         android:layout_marginTop="16dp"
-        android:layout_marginBottom="16dp"
         android:layout_marginStart="16dp"
         android:layout_marginEnd="16dp"
         android:background="@drawable/map_container_border">
-
         <fragment
             android:id="@+id/map"
             android:name="com.google.android.gms.maps.SupportMapFragment"
             android:layout_width="match_parent"
             android:layout_height="match_parent" />
-
     </FrameLayout>
+
+    <!-- Location status text view -->
+    <TextView
+        android:id="@+id/location_status_text_view"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Location status will appear here."
+        android:layout_centerHorizontal="true"
+        android:layout_below="@id/map_container"
+        android:layout_marginTop="20dp" />
 
     <!-- Button under the map -->
     <Button
@@ -52,21 +50,37 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/gym_finder_btn"
-        android:layout_below="@id/map_container"
+        android:layout_below="@id/location_status_text_view"
         android:layout_centerHorizontal="true"
         android:layout_marginTop="16dp" />
 
-    <include
-        android:id="@+id/bottom_navigation"
-        layout="@layout/nav_bar"
-        android:layout_width="match_parent"
+    <!-- Center placeholder to anchor buttons -->
+    <View
+        android:id="@+id/center_placeholder"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_below="@id/location_button"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="16dp" />
+
+    <!-- Button to navigate to Notebook -->
+    <Button
+        android:id="@+id/notebook_button"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_alignParentBottom="true" />
+        android:text="@string/NoteBook_Fragment"
+        android:layout_toLeftOf="@id/center_placeholder"
+        android:layout_alignTop="@id/center_placeholder"
+        android:layout_marginEnd="4dp" />
+
+    <!-- Button to navigate to Schedule -->
+    <Button
+        android:id="@+id/schedule_button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/Schedule_Fragment"
+        android:layout_toRightOf="@id/center_placeholder"
+        android:layout_alignTop="@id/center_placeholder"
+        android:layout_marginStart="4dp" />
 
 </RelativeLayout>
-
-
-
-
-
-
