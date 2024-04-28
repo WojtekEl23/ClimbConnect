@@ -1,5 +1,6 @@
 package com.example.mob_dev_portfolio
 
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Bundle
 import android.widget.Button
@@ -32,6 +33,17 @@ class MainActivity : AppCompatActivity(), OnMapReadyCallback {
 
         findViewById<Button>(R.id.location_button).setOnClickListener {
             handleLocation()
+        }
+        // Set up the Notebook button
+        findViewById<Button>(R.id.notebook_button).setOnClickListener {
+            val intent = Intent(this, NotebookActivity::class.java)
+            startActivity(intent)
+        }
+
+        // Set up the Schedule button
+        findViewById<Button>(R.id.schedule_button).setOnClickListener {
+            val intent = Intent(this, ScheduleActivity::class.java)
+            startActivity(intent)
         }
     }
 
