@@ -15,9 +15,8 @@ import com.google.android.gms.maps.OnMapReadyCallback
 import com.google.android.gms.maps.SupportMapFragment
 import com.google.android.gms.maps.model.LatLng
 import com.google.android.libraries.places.api.Places
-import com.google.android.libraries.places.api.model.Place
 import com.google.android.libraries.places.api.net.PlacesClient
-import com.google.android.libraries.places.api.net.FindCurrentPlaceRequest
+import org.json.JSONObject
 
 class MainActivity : AppCompatActivity(), OnMapReadyCallback {
     private lateinit var mMap: GoogleMap
@@ -30,7 +29,7 @@ class MainActivity : AppCompatActivity(), OnMapReadyCallback {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
-        // Initialize Places
+        // Initialize Places API
         if (!Places.isInitialized()) {
             Places.initialize(applicationContext, "AIzaSyBohZ9Pz0Uqnk8P4h1Ie0v3zWNtCdtRANw")
         }
@@ -71,7 +70,7 @@ class MainActivity : AppCompatActivity(), OnMapReadyCallback {
         locationService.getLastLocation(onSuccess = { location ->
             if (location != null) {
                 val userLatLng = LatLng(location.latitude, location.longitude)
-                mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(userLatLng, 12f))
+                mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(userLatLng, 10f))
                 mMap.addMarker(MarkerOptions().position(userLatLng).title("Your Location"))
                 locationStatusTextView.text = "Location: ${location.latitude}, ${location.longitude}"
                 findNearbyGyms(userLatLng)
@@ -86,31 +85,46 @@ class MainActivity : AppCompatActivity(), OnMapReadyCallback {
     }
 
     private fun findNearbyGyms(location: LatLng) {
-        val placeFields = listOf(Place.Field.ID, Place.Field.NAME, Place.Field.LAT_LNG)
-        val request = FindCurrentPlaceRequest.newInstance(placeFields)
+        val apiKey = "AIzaSyBohZ9Pz0Uqnk8P4h1Ie0v3zWNtCdtRANw"
+        val url = "https://maps.googleapis.com/maps/api/place/nearbysearch/json" +
+                "?location=${location.latitude},${location.longitude}" +
+                "&radius=10000" +
+                "&keyword=Rock climbing gym" +
+                "&key=$apiKey"
 
-        placesClient.findCurrentPlace(request).addOnSuccessListener { response ->
-            Log.d("PlacesAPI", "Found ${response.placeLikelihoods.size} places")
-            for (likelihood in response.placeLikelihoods) {
-                Log.d("PlacesAPI", "Place: ${likelihood.place.name}, Types: ${likelihood.place.types}")
-                if (likelihood.place.types?.contains(Place.Type.GYM) == true && likelihood.place.name?.contains("Boulders") == true) {
-                    likelihood.place.latLng?.let {
-                        mMap.addMarker(
-                            MarkerOptions()
-                                .position(it)
-                                .title(likelihood.place.name)
-                                .icon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_AZURE))
-                        )
-                        Log.d("PlacesAPI", "Marker added: ${likelihood.place.name}")
-                    }
-                }
-            }
-        }.addOnFailureListener { exception ->
-            Log.e("PlacesAPI", "Error finding places: ${exception.message}")
+        NetworkUtils().makeHttpRequest(url) { response ->
+            response?.let { handlePlacesResponse(it) }
         }
-
     }
 
+    private fun handlePlacesResponse(response: String) {
+        try {
+            val jsonObject = JSONObject(response)
+            val results = jsonObject.getJSONArray("results")
+            Log.d("PlacesAPI", "Number of places found: ${results.length()}")  // count of places found
+
+            for (i in 0 until results.length()) {
+                val place = results.getJSONObject(i)
+                val name = place.getString("name")
+                val locationJson = place.getJSONObject("geometry").getJSONObject("location")
+                val lat = locationJson.getDouble("lat")
+                val lng = locationJson.getDouble("lng")
+                val latLng = LatLng(lat, lng)
+
+                runOnUiThread {
+                    mMap.addMarker(
+                        MarkerOptions()
+                            .position(latLng)
+                            .title(name)
+                            .icon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_AZURE))
+                    )
+                }
+                Log.d("PlacesAPI", "Marker added for: $name")  // Confirm each marker was added
+            }
+        } catch (e: Exception) {
+            Log.e("PlacesAPI", "Error parsing the response", e)  // Log parsing errors if any occur
+        }
+    }
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
     super.onRequestPermissionsResult(requestCode, permissions, grantResults)
