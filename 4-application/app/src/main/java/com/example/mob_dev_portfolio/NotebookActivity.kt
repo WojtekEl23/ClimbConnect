@@ -22,6 +22,7 @@ class NotebookActivity : AppCompatActivity() {
         val backButton: ImageButton = findViewById(R.id.backButton)
         val notebookEditText: EditText = findViewById(R.id.notebookEditText)
         val saveButton: Button = findViewById(R.id.saveButton)
+        val viewNotebooks: Button = findViewById(R.id.viewNotebooks)
 
         // Load saved texts from SharedPreferences
         loadSavedTexts()
@@ -48,6 +49,13 @@ class NotebookActivity : AppCompatActivity() {
             } else {
                 Toast.makeText(this, "Nothing to save", Toast.LENGTH_SHORT).show()
             }
+        }
+
+        viewNotebooks.setOnClickListener {
+            val intent = Intent(this, SavedNotebooksActivity::class.java)
+            // Pass the list of saved notebooks to SavedNotebooksActivity
+            intent.putStringArrayListExtra("savedNotebooks", ArrayList(savedTexts))
+            startActivity(intent)
         }
     }
 
