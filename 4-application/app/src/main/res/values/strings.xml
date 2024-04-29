@@ -9,6 +9,7 @@
     <string name="Schedule_Fragment">Schedule</string>
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="back_button_description">Goes to previous page</string>
-    <string name="view_notebooks">View your notebooks</string>
+    <string name="view_notebooks">Saved notes</string>
     <string name="save_button">Save</string>
+    <string name="notebook_title">Create a Note</string>
 </resources>
