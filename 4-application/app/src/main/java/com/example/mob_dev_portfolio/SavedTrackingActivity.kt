@@ -1,57 +1,54 @@
 package com.example.mob_dev_portfolio
 
-import android.content.Context
 import android.os.Bundle
-import android.widget.ArrayAdapter
+import android.content.Context
 import android.widget.ImageButton
-import android.widget.ListView
 import androidx.appcompat.app.AppCompatActivity
-import org.json.JSONException
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import org.json.JSONObject
-
 
 class SavedTrackingActivity : AppCompatActivity() {
 
-    data class Session(val id: String, val data: String)
+    private lateinit var recyclerView: RecyclerView
+    private lateinit var backButton: ImageButton
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_saved_tracking)
 
-        val backButton: ImageButton = findViewById(R.id.backButton3)
-        val listView: ListView = findViewById(R.id.listView)
+        backButton = findViewById(R.id.backButton3)
+        recyclerView = findViewById(R.id.recyclerView)
+        backButton.setOnClickListener { finish() }
 
-        backButton.setOnClickListener {
-            finish()
-        }
-
-        // Load the saved sessions
         val sessions = loadSessions()
-        val adapter = ArrayAdapter(this, android.R.layout.simple_list_item_1, sessions.map { it.data })
-        listView.adapter = adapter
+        val adapter = SessionAdapter(this, sessions)
+        recyclerView.adapter = adapter
+        recyclerView.layoutManager = LinearLayoutManager(this)
     }
 
-    private fun loadSessions(): List<Session> {
+    private fun loadSessions(): MutableList<Session> {
         val sharedPreferences = getSharedPreferences("SessionData", Context.MODE_PRIVATE)
-        val sessions = mutableListOf<Session>()
-
-        sharedPreferences.all.forEach { (key, value) ->
+        return sharedPreferences.all.mapNotNull { entry ->
             try {
-                val sessionData = JSONObject(value.toString())
-                val startTime = sessionData.getString("startTime")
-                val endTime = sessionData.getString("endTime")
-                val grade = sessionData.getString("grade")
-                val ropeGrade = sessionData.getString("ropeGrade")
-                val notes = sessionData.getString("notes")
-
-                val displayText = "Session: $key\nStart: $startTime\nEnd: $endTime\nGrade: $grade\nRope Grade: $ropeGrade\nNotes: $notes"
-                sessions.add(Session(key, displayText))
-            } catch (e: JSONException) {
-                e.printStackTrace() // Print stack trace or handle error appropriately
+                val sessionJson = JSONObject(entry.value as String)
+                val displayText = buildSessionDisplayText(sessionJson)
+                Session(entry.key, displayText)
+            } catch (e: Exception) {
+                null
             }
-        }
+        }.toMutableList()
+    }
 
-        return sessions
+    private fun buildSessionDisplayText(json: JSONObject): String {
+        val startTime = json.getString("startTime")
+        val endTime = json.getString("endTime")
+        val grade = json.getString("grade")
+        val ropeGrade = json.getString("ropeGrade")
+        val notes = json.getString("notes")
+
+        return "Start: $startTime\nEnd: $endTime\nGrade: $grade\nRope Grade: $ropeGrade\nNotes: $notes"
     }
 }
+
 
