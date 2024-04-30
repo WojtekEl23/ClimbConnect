@@ -8,10 +8,10 @@ import android.widget.ArrayAdapter
 import android.widget.ImageButton
 import android.widget.ListView
 
-class SavedNotebooksActivity : AppCompatActivity() {
+class SavedTrackingActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_saved_notebooks)
+        setContentView(R.layout.activity_saved_tracking)
 
         // Get the list of saved notebooks from the intent extras
         val savedNotebooks = intent.getStringArrayListExtra("savedNotebooks") ?: ArrayList()
@@ -27,7 +27,7 @@ class SavedNotebooksActivity : AppCompatActivity() {
         // Set click listener for the back button
         backButton.setOnClickListener {
             // Navigate back to the home page (assuming MainActivity is your home page)
-            val intent = Intent(this, NotebookActivity::class.java)
+            val intent = Intent(this, TrackingActivity::class.java)
             startActivity(intent)
             finish()
         }

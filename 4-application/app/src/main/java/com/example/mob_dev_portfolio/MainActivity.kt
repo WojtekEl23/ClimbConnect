@@ -45,11 +45,11 @@ class MainActivity : AppCompatActivity(), OnMapReadyCallback {
         findViewById<Button>(R.id.location_button).setOnClickListener {
             handleLocation()
         }
-        findViewById<Button>(R.id.notebook_button).setOnClickListener {
-            startActivity(Intent(this, NotebookActivity::class.java))
+        findViewById<Button>(R.id.tracker_button).setOnClickListener {
+            startActivity(Intent(this, TrackingActivity::class.java))
         }
-        findViewById<Button>(R.id.schedule_button).setOnClickListener {
-            startActivity(Intent(this, ScheduleActivity::class.java))
+        findViewById<Button>(R.id.social_button).setOnClickListener {
+            startActivity(Intent(this, SocialActivity::class.java))
         }
     }
 
@@ -116,7 +116,7 @@ class MainActivity : AppCompatActivity(), OnMapReadyCallback {
                         MarkerOptions()
                             .position(latLng)
                             .title(name)
-                            .icon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_AZURE))
+                            .icon(BitmapDescriptorFactory.defaultMarker(140F))
                     )
                 }
                 Log.d("PlacesAPI", "Marker added for: $name")  // Confirm each marker was added

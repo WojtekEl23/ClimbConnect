@@ -1,15 +1,48 @@
 <resources>
     <string name="app_name">ClimbConnect</string>
     <string name="dashboard_title">Finder</string>
-    <string name="gym_finder_btn">Gyms Near Me</string>
+    <string name="gym_finder_btn">Find Gyms</string>
     <string name="welcome_message">Welcome to your Climbing Companion!</string>
     <string name="Home_Fragment">Home</string>
     <string name="Timer_Fragment">Timer</string>
-    <string name="NoteBook_Fragment">Notebook</string>
-    <string name="Schedule_Fragment">Schedule</string>
+    <string name="Social_Fragment">Social Hub</string>
+    <string name="Tracker_Fragment">Tracker</string>
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="back_button_description">Goes to previous page</string>
-    <string name="view_notebooks">Saved notes</string>
-    <string name="save_button">Save</string>
-    <string name="notebook_title">Create a Note</string>
+    <string name="saved_tracking">Previous Sessions</string>
+    <string name="save_button">Save Session</string>
+    <string name="notebook_title">Create a Session</string>
+    <string name="location_status">Location status will appear here.</string>
+    <string name="start_time">start time</string>
+    <string name="end_time">end time</string>
+    <string-array name="bouldering_grades">
+        <item>none</item>
+        <item>vb</item>
+        <item>v1</item>
+        <item>v2</item>
+        <item>v3</item>
+        <item>v4</item>
+        <item>v5</item>
+        <item>v6</item>
+        <item>v7</item>
+        <item>v8</item>
+        <item>v9</item>
+    </string-array>
+    <string-array name="rope_grades">
+        <item>none</item>
+        <item>5.2</item>
+        <item>5.3</item>
+        <item>5.4</item>
+        <item>5.5</item>
+        <item>5.6</item>
+        <item>5.7</item>
+        <item>5.8</item>
+        <item>5.9</item>
+        <item>5.10</item>
+        <item>5.11</item>
+        <item>5.12</item>
+        <item>5.13</item>
+        <item>5.14</item>
+        <item>5.15</item>
+    </string-array>
 </resources>

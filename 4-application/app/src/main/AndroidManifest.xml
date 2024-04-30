@@ -14,13 +14,13 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Mobdevportfolio">
         <activity
-            android:name=".SavedNotebooksActivity"
+            android:name=".SavedTrackingActivity"
             android:exported="false" />
         <activity
-            android:name=".ScheduleActivity"
+            android:name=".SocialActivity"
             android:exported="false" />
         <activity
-            android:name=".NotebookActivity"
+            android:name=".TrackingActivity"
             android:exported="false" /> <!-- Google Maps API Key -->
         <meta-data
             android:name="com.google.android.geo.API_KEY"
