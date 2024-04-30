@@ -31,7 +31,7 @@ class MainActivity : AppCompatActivity(), OnMapReadyCallback {
 
         // Initialize Places API
         if (!Places.isInitialized()) {
-            Places.initialize(applicationContext, "AIzaSyBohZ9Pz0Uqnk8P4h1Ie0v3zWNtCdtRANw")
+            Places.initialize(applicationContext, "AIzaSyAx3gyQvB28uaB5Fb7UMMEtpCbj9uUnDdQ")
         }
         placesClient = Places.createClient(this)
 
@@ -85,11 +85,11 @@ class MainActivity : AppCompatActivity(), OnMapReadyCallback {
     }
 
     private fun findNearbyGyms(location: LatLng) {
-        val apiKey = "AIzaSyBohZ9Pz0Uqnk8P4h1Ie0v3zWNtCdtRANw"
+        val apiKey = "AIzaSyAx3gyQvB28uaB5Fb7UMMEtpCbj9uUnDdQ"
         val url = "https://maps.googleapis.com/maps/api/place/nearbysearch/json" +
                 "?location=${location.latitude},${location.longitude}" +
                 "&radius=10000" +
-                "&keyword=Rock climbing gym" +
+                "&keyword=Rock+climbing+gym" +
                 "&key=$apiKey"
 
         NetworkUtils().makeHttpRequest(url) { response ->
