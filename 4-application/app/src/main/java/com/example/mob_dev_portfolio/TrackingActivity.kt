@@ -1,18 +1,20 @@
 package com.example.mob_dev_portfolio
 
 import android.app.TimePickerDialog
-import androidx.appcompat.app.AppCompatActivity
-import android.os.Bundle
+import android.content.Context
 import android.content.Intent
+import android.os.Bundle
 import android.widget.ArrayAdapter
-import android.widget.ImageButton
-import android.widget.EditText
 import android.widget.Button
+import android.widget.EditText
+import android.widget.ImageButton
 import android.widget.Spinner
 import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
 import java.io.FileOutputStream
 import java.io.IOException
-import java.util.*
+import java.util.Calendar
+import java.util.Locale
 
 class TrackingActivity : AppCompatActivity() {
 
@@ -31,8 +33,6 @@ class TrackingActivity : AppCompatActivity() {
         val gradeSpinner: Spinner = findViewById(R.id.gradeSpinner)
         val ropeGradeSpinner: Spinner = findViewById(R.id.ropeGradeSpinner)
 
-        // Load saved texts from SharedPreferences
-        loadSavedTexts()
 
         backButton.setOnClickListener {
             val intent = Intent(this, MainActivity::class.java)
@@ -40,18 +40,14 @@ class TrackingActivity : AppCompatActivity() {
             finish()
         }
 
-        // Setup start time picker
         startTimeEditText.setOnClickListener {
             showTimePickerDialog { time -> startTimeEditText.setText(time) }
         }
 
-        // Setup end time picker
         endTimeEditText.setOnClickListener {
             showTimePickerDialog { time -> endTimeEditText.setText(time) }
         }
 
-
-        // Set up bouldering grade spinner
         ArrayAdapter.createFromResource(
             this,
             R.array.bouldering_grades,
@@ -61,7 +57,6 @@ class TrackingActivity : AppCompatActivity() {
             gradeSpinner.adapter = adapter
         }
 
-        // Set up rope grade spinner
         ArrayAdapter.createFromResource(
             this,
             R.array.rope_grades,
@@ -72,55 +67,34 @@ class TrackingActivity : AppCompatActivity() {
         }
 
         saveButton.setOnClickListener {
-            val textToSave = notebookEditText.text.toString()
-            if (textToSave.isNotEmpty()) {
-                saveTextToFile(textToSave)
-                // hide keyboard
-                notebookEditText.clearFocus()
-                // Add the saved text to the list
-                savedTexts.add(textToSave)
-                // Save the updated list to SharedPreferences
-                saveTextsToSharedPreferences()
-                Toast.makeText(this, "Text saved successfully", Toast.LENGTH_SHORT).show()
-                // Clear EditText after saving
-                notebookEditText.text.clear()
-            } else {
-                Toast.makeText(this, "Nothing to save", Toast.LENGTH_SHORT).show()
-            }
+            val startTime = startTimeEditText.text.toString()
+            val endTime = endTimeEditText.text.toString()
+            val grade = gradeSpinner.selectedItem.toString()
+            val ropeGrade = ropeGradeSpinner.selectedItem.toString()
+            val notes = notebookEditText.text.toString()
+
+            saveSessionData(startTime, endTime, grade, ropeGrade, notes)
+            Toast.makeText(this, "Session saved successfully!", Toast.LENGTH_SHORT).show()
+            clearInputs()
         }
 
         viewNotebooks.setOnClickListener {
             val intent = Intent(this, SavedTrackingActivity::class.java)
-            // Pass the list of saved notebooks to SavedNotebooksActivity
             intent.putStringArrayListExtra("savedNotebooks", ArrayList(savedTexts))
             startActivity(intent)
         }
     }
 
-    private fun saveTextToFile(text: String) {
-        val timestamp = System.currentTimeMillis()
-        val fileName = "session_$timestamp.txt"
-        try {
-            val fileOutputStream: FileOutputStream = openFileOutput(fileName, MODE_PRIVATE)
-            fileOutputStream.write(text.toByteArray())
-            fileOutputStream.close()
-        } catch (e: IOException) {
-            e.printStackTrace()
+    private fun saveSessionData(startTime: String, endTime: String, grade: String, ropeGrade: String, notes: String) {
+        val sharedPreferences = getSharedPreferences("SessionData", Context.MODE_PRIVATE)
+        with(sharedPreferences.edit()) {
+            putString("startTime", startTime)
+            putString("endTime", endTime)
+            putString("grade", grade)
+            putString("ropeGrade", ropeGrade)
+            putString("notes", notes)
+            apply()
         }
-    }
-
-    private fun saveTextsToSharedPreferences() {
-        val sharedPreferences = getSharedPreferences("TrackingPref", MODE_PRIVATE)
-        val editor = sharedPreferences.edit()
-        editor.putStringSet("savedTexts", savedTexts.toSet())
-        editor.apply()
-    }
-
-    private fun loadSavedTexts() {
-        val sharedPreferences = getSharedPreferences("NotebookPrefs", MODE_PRIVATE)
-        val savedTextsSet = sharedPreferences.getStringSet("savedTexts", setOf())
-        savedTexts.clear()
-        savedTexts.addAll(savedTextsSet ?: emptySet())
     }
 
     private fun showTimePickerDialog(onTimeSet: (String) -> Unit) {
@@ -128,7 +102,6 @@ class TrackingActivity : AppCompatActivity() {
         val timePickerDialog = TimePickerDialog(
             this,
             { _, hourOfDay, minute ->
-                // Format the time in a string
                 val formattedTime = String.format(Locale.getDefault(), "%02d:%02d", hourOfDay, minute)
                 onTimeSet(formattedTime)
             },
@@ -138,7 +111,16 @@ class TrackingActivity : AppCompatActivity() {
         )
         timePickerDialog.show()
     }
+
+    private fun clearInputs() {
+        findViewById<EditText>(R.id.startTimeEditText).setText("")
+        findViewById<EditText>(R.id.endTimeEditText).setText("")
+        findViewById<EditText>(R.id.notebookEditText).setText("")
+        findViewById<Spinner>(R.id.gradeSpinner).setSelection(0)
+        findViewById<Spinner>(R.id.ropeGradeSpinner).setSelection(0)
+    }
 }
+
 
 
 
