@@ -11,10 +11,11 @@ import android.widget.ImageButton
 import android.widget.Spinner
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import java.io.FileOutputStream
-import java.io.IOException
+import org.json.JSONObject
 import java.util.Calendar
 import java.util.Locale
+import java.text.SimpleDateFormat
+
 
 class TrackingActivity : AppCompatActivity() {
 
@@ -85,23 +86,34 @@ class TrackingActivity : AppCompatActivity() {
         }
     }
 
+
     private fun saveSessionData(startTime: String, endTime: String, grade: String, ropeGrade: String, notes: String) {
         val sharedPreferences = getSharedPreferences("SessionData", Context.MODE_PRIVATE)
+
+        // Format the current date and time as a string
+        val dateFormat = SimpleDateFormat("yyyy-MM-dd_HH-mm-ss", Locale.getDefault())
+        val sessionId = "Session_${dateFormat.format(System.currentTimeMillis())}"  // E.g., "Session_2024-04-12_14-08-53"
+
+        val sessionInfo = JSONObject().apply {
+            put("startTime", startTime)
+            put("endTime", endTime)
+            put("grade", grade)
+            put("ropeGrade", ropeGrade)
+            put("notes", notes)
+        }.toString()
+
         with(sharedPreferences.edit()) {
-            putString("startTime", startTime)
-            putString("endTime", endTime)
-            putString("grade", grade)
-            putString("ropeGrade", ropeGrade)
-            putString("notes", notes)
+            putString(sessionId, sessionInfo)
             apply()
         }
     }
+
 
     private fun showTimePickerDialog(onTimeSet: (String) -> Unit) {
         val calendar = Calendar.getInstance()
         val timePickerDialog = TimePickerDialog(
             this,
-            { _, hourOfDay, minute ->
+            TimePickerDialog.OnTimeSetListener { _, hourOfDay, minute ->
                 val formattedTime = String.format(Locale.getDefault(), "%02d:%02d", hourOfDay, minute)
                 onTimeSet(formattedTime)
             },
@@ -120,7 +132,4 @@ class TrackingActivity : AppCompatActivity() {
         findViewById<Spinner>(R.id.ropeGradeSpinner).setSelection(0)
     }
 }
-
-
-
 

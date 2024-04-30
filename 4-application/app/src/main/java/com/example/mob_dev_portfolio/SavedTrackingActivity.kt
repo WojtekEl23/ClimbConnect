@@ -1,12 +1,18 @@
 package com.example.mob_dev_portfolio
 
+import android.content.Context
 import android.os.Bundle
 import android.widget.ArrayAdapter
 import android.widget.ImageButton
 import android.widget.ListView
 import androidx.appcompat.app.AppCompatActivity
+import org.json.JSONException
+import org.json.JSONObject
+
 
 class SavedTrackingActivity : AppCompatActivity() {
+
+    data class Session(val id: String, val data: String)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -19,26 +25,33 @@ class SavedTrackingActivity : AppCompatActivity() {
             finish()
         }
 
-        // Load saved sessions
+        // Load the saved sessions
         val sessions = loadSessions()
-        val adapter = ArrayAdapter(this, android.R.layout.simple_list_item_1, sessions)
+        val adapter = ArrayAdapter(this, android.R.layout.simple_list_item_1, sessions.map { it.data })
         listView.adapter = adapter
     }
 
-    private fun loadSessions(): List<String> {
-        val sharedPreferences = getSharedPreferences("SessionData", MODE_PRIVATE)
-        val startTime = sharedPreferences.getString("startTime", "No session saved")
-        val endTime = sharedPreferences.getString("endTime", "")
-        val grade = sharedPreferences.getString("grade", "")
-        val ropeGrade = sharedPreferences.getString("ropeGrade", "")
-        val notes = sharedPreferences.getString("notes", "")
+    private fun loadSessions(): List<Session> {
+        val sharedPreferences = getSharedPreferences("SessionData", Context.MODE_PRIVATE)
+        val sessions = mutableListOf<Session>()
 
-        // If no session data was found, return placeholder text
-        if (startTime == "No session saved") return listOf(startTime)
+        sharedPreferences.all.forEach { (key, value) ->
+            try {
+                val sessionData = JSONObject(value.toString())
+                val startTime = sessionData.getString("startTime")
+                val endTime = sessionData.getString("endTime")
+                val grade = sessionData.getString("grade")
+                val ropeGrade = sessionData.getString("ropeGrade")
+                val notes = sessionData.getString("notes")
 
-        // all session information into a string
-        val sessionInfo = "Start: $startTime\nEnd: $endTime\nGrade: $grade\nRope Grade: $ropeGrade\nNotes: $notes"
-        return listOf(sessionInfo)
+                val displayText = "Session: $key\nStart: $startTime\nEnd: $endTime\nGrade: $grade\nRope Grade: $ropeGrade\nNotes: $notes"
+                sessions.add(Session(key, displayText))
+            } catch (e: JSONException) {
+                e.printStackTrace() // Print stack trace or handle error appropriately
+            }
+        }
+
+        return sessions
     }
 }
 
