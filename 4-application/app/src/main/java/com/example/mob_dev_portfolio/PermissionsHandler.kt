@@ -16,7 +16,7 @@ class PermissionsHandler(private val context: Context) {
             context,
             android.Manifest.permission.ACCESS_FINE_LOCATION
         ) == PackageManager.PERMISSION_GRANTED
-    }
+    } // checks if the app currently has permission for location services
 
     fun requestLocationPermissions(activity: AppCompatActivity) {
         ActivityCompat.requestPermissions(
@@ -24,5 +24,5 @@ class PermissionsHandler(private val context: Context) {
             arrayOf(android.Manifest.permission.ACCESS_FINE_LOCATION),
             LOCATION_PERMISSION_REQUEST_CODE
         )
-    }
+    } // requests permission if failed to retrieve first time
 }

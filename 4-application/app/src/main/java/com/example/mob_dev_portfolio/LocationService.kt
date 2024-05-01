@@ -14,7 +14,7 @@ class LocationService(private val context: Context) {
         if (ActivityCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED &&
             ActivityCompat.checkSelfPermission(context, Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
             onPermissionNeeded()
-            return
+            return   // gets last location of user
         }
         fusedLocationClient.lastLocation
             .addOnSuccessListener { location ->

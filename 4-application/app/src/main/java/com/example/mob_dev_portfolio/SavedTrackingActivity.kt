@@ -27,7 +27,7 @@ class SavedTrackingActivity : AppCompatActivity() {
         recyclerView.layoutManager = LinearLayoutManager(this)
     }
 
-    private fun loadSessions(): MutableList<Session> {
+    private fun loadSessions(): MutableList<Session> {  // loads sessions from shared preferences
         val sharedPreferences = getSharedPreferences("SessionData", Context.MODE_PRIVATE)
         return sharedPreferences.all.mapNotNull { entry ->
             try {
@@ -46,7 +46,7 @@ class SavedTrackingActivity : AppCompatActivity() {
         val grade = json.getString("grade")
         val ropeGrade = json.getString("ropeGrade")
         val notes = json.getString("notes")
-
+        // returns the individual fields into one display
         return "ID: $sessionId\nStart: $startTime\nEnd: $endTime\nGrade: $grade\nRope Grade: $ropeGrade\nNotes: $notes"
     }
 }

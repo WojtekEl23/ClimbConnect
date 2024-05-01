@@ -31,7 +31,7 @@ class MainActivity : AppCompatActivity(), OnMapReadyCallback {
 
         // Initialize Places API
         if (!Places.isInitialized()) {
-            Places.initialize(applicationContext, "AIzaSyAx3gyQvB28uaB5Fb7UMMEtpCbj9uUnDdQ")
+            Places.initialize(applicationContext, "AIzaSyAx3gyQvB28uaB5Fb7UMMEtpCbj9uUnDdQ") // google api key
         }
         placesClient = Places.createClient(this)
 
@@ -55,7 +55,7 @@ class MainActivity : AppCompatActivity(), OnMapReadyCallback {
 
     override fun onMapReady(googleMap: GoogleMap) {
         mMap = googleMap
-        mMap.mapType = GoogleMap.MAP_TYPE_NORMAL
+        mMap.mapType = GoogleMap.MAP_TYPE_NORMAL // loads map
     }
 
     private fun handleLocation() {
@@ -70,15 +70,15 @@ class MainActivity : AppCompatActivity(), OnMapReadyCallback {
         locationService.getLastLocation(onSuccess = { location ->
             if (location != null) {
                 val userLatLng = LatLng(location.latitude, location.longitude)
-                mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(userLatLng, 10f))
+                mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(userLatLng, 10f)) // set camera
                 mMap.addMarker(MarkerOptions().position(userLatLng).title("Your Location"))
-                locationStatusTextView.text = "Location: ${location.latitude}, ${location.longitude}"
+                locationStatusTextView.text = "Location: ${location.latitude}, ${location.longitude}"  // uses lng lat for last location
                 findNearbyGyms(userLatLng)
             } else {
                 locationStatusTextView.text = "Location not available"
             }
         }, onFailure = {
-            locationStatusTextView.text = "Failed to fetch location"
+            locationStatusTextView.text = "Failed to fetch location"  // error handling if location not found
         }, onPermissionNeeded = {
             permissionsHandler.requestLocationPermissions(this)
         })
@@ -86,14 +86,14 @@ class MainActivity : AppCompatActivity(), OnMapReadyCallback {
 
     private fun findNearbyGyms(location: LatLng) {
         val apiKey = "AIzaSyAx3gyQvB28uaB5Fb7UMMEtpCbj9uUnDdQ"
-        val url = "https://maps.googleapis.com/maps/api/place/nearbysearch/json" +
+        val url = "https://maps.googleapis.com/maps/api/place/nearbysearch/json" +  // format url to include current location
                 "?location=${location.latitude},${location.longitude}" +
-                "&radius=10000" +
-                "&keyword=Rock+climbing+gym" +
+                "&radius=10000" +  // 10km radius
+                "&keyword=Rock+climbing+gym" +  // keyword
                 "&key=$apiKey"
 
         NetworkUtils().makeHttpRequest(url) { response ->
-            response?.let { handlePlacesResponse(it) }
+            response?.let { handlePlacesResponse(it) }  // make http request to google maps api
         }
     }
 
@@ -110,7 +110,7 @@ class MainActivity : AppCompatActivity(), OnMapReadyCallback {
                 val lat = locationJson.getDouble("lat")
                 val lng = locationJson.getDouble("lng")
                 val latLng = LatLng(lat, lng)
-
+                // if returned parsable json, format into markers on the map object
                 runOnUiThread {
                     mMap.addMarker(
                         MarkerOptions()
@@ -131,10 +131,10 @@ class MainActivity : AppCompatActivity(), OnMapReadyCallback {
     if (requestCode == PermissionsHandler.LOCATION_PERMISSION_REQUEST_CODE) {
         if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
             fetchCurrentLocation()
-        } else {
+        } else {  // further permission handling for user privacy/executes logic based on the check passing
             locationStatusTextView.text = "Location permission denied"
+            }
         }
-    }
     }
 }
 

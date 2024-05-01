@@ -12,7 +12,7 @@ class NetworkUtils {
 
     private val client = OkHttpClient()
 
-    fun makeHttpRequest(url: String, callback: (String?) -> Unit) {
+    fun makeHttpRequest(url: String, callback: (String?) -> Unit) { // makes the http requests
         Log.d("NetworkUtils", "Request URL: $url")  // Log the request
 
         val request = Request.Builder()
@@ -32,7 +32,7 @@ class NetworkUtils {
                     callback(responseBody)
                 } else {
                     Log.e("NetworkUtils", "HTTP Error: ${response.code}")  // Log HTTP errors
-                    callback(null) // Handle the case where the server responds with an error
+                    callback(null) // Handle the case where error
                 }
             }
         })

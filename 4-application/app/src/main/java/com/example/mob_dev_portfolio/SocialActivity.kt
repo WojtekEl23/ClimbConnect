@@ -24,7 +24,7 @@ class SocialActivity : AppCompatActivity() {
 
         val newsButton = findViewById<Button>(R.id.newsButton)
         newsButton.setOnClickListener {
-            // Intent to navigate to News Activity
+            startActivity(Intent(this, NewsActivity::class.java))
         }
 
         val tutorialsButton = findViewById<Button>(R.id.tutorialsButton)

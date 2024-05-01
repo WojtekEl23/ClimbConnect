@@ -24,7 +24,7 @@ class TrackingActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_tracking)
-
+       // creating field variables
         val backButton: ImageButton = findViewById(R.id.backButton)
         val notebookEditText: EditText = findViewById(R.id.notebookEditText)
         val saveButton: Button = findViewById(R.id.saveButton)
@@ -90,7 +90,7 @@ class TrackingActivity : AppCompatActivity() {
     private fun saveSessionData(startTime: String, endTime: String, grade: String, ropeGrade: String, notes: String) {
         val sharedPreferences = getSharedPreferences("SessionData", Context.MODE_PRIVATE)
         val dateFormat = SimpleDateFormat("yyyy-MM-dd_HH-mm-ss", Locale.getDefault())
-        val sessionId = "Session_${dateFormat.format(System.currentTimeMillis())}"  // Unique session ID
+        val sessionId = "Session_${dateFormat.format(System.currentTimeMillis())}"  // create session ID
 
         val sessionInfo = JSONObject().apply {
             put("startTime", startTime)
@@ -99,7 +99,7 @@ class TrackingActivity : AppCompatActivity() {
             put("ropeGrade", ropeGrade)
             put("notes", notes)
         }.toString()
-
+        // creates and saves local file with all field data as json object for later use
         with(sharedPreferences.edit()) {
             putString(sessionId, sessionInfo)
             apply()
@@ -111,8 +111,8 @@ class TrackingActivity : AppCompatActivity() {
     private fun showTimePickerDialog(onTimeSet: (String) -> Unit) {
         val calendar = Calendar.getInstance()
         val timePickerDialog = TimePickerDialog(
-            this,
-            TimePickerDialog.OnTimeSetListener { _, hourOfDay, minute ->
+            this,  // turns edit text into time picker
+            { _, hourOfDay, minute ->
                 val formattedTime = String.format(Locale.getDefault(), "%02d:%02d", hourOfDay, minute)
                 onTimeSet(formattedTime)
             },
@@ -123,7 +123,7 @@ class TrackingActivity : AppCompatActivity() {
         timePickerDialog.show()
     }
 
-    private fun clearInputs() {
+    private fun clearInputs() { // clears inputs after refresh
         findViewById<EditText>(R.id.startTimeEditText).setText("")
         findViewById<EditText>(R.id.endTimeEditText).setText("")
         findViewById<EditText>(R.id.notebookEditText).setText("")
