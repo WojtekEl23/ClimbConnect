@@ -3,6 +3,7 @@ package com.example.mob_dev_portfolio
 import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
+import android.widget.Button
 import android.widget.ImageButton
 
 class SocialActivity : AppCompatActivity() {
@@ -20,5 +21,21 @@ class SocialActivity : AppCompatActivity() {
             startActivity(intent)
             finish()
         }
+
+        val newsButton = findViewById<Button>(R.id.newsButton)
+        newsButton.setOnClickListener {
+            // Intent to navigate to News Activity
+        }
+
+        val tutorialsButton = findViewById<Button>(R.id.tutorialsButton)
+        tutorialsButton.setOnClickListener {
+            // Intent to navigate to Tutorials Activity
+        }
+
+        val videosButton = findViewById<Button>(R.id.videosButton)
+        videosButton.setOnClickListener {
+            // Intent to navigate to Videos Activity
+        }
+
     }
 }

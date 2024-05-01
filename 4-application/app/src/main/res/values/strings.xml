@@ -11,7 +11,7 @@
     <string name="back_button_description">Goes to previous page</string>
     <string name="saved_tracking">Previous Sessions</string>
     <string name="save_button">Save Session</string>
-    <string name="notebook_title">Create a Session</string>
+    <string name="notebook_title">Track a Session</string>
     <string name="location_status">Location status will appear here.</string>
     <string name="start_time">start time</string>
     <string name="end_time">end time</string>
@@ -45,4 +45,9 @@
         <item>5.14</item>
         <item>5.15</item>
     </string-array>
+    <string name="news">News</string>
+    <string name="tutorials">Tutorials</string>
+    <string name="videos">Videos</string>
+    <string name="social_hub">S o c i a l H u b</string>
+    <string name="saved_sessions">saved sessions</string>
 </resources>

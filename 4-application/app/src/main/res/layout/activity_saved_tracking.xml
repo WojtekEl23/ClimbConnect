@@ -6,6 +6,20 @@
     android:layout_height="match_parent"
     tools:context=".SavedTrackingActivity">
 
+    <!-- Title TextView -->
+    <TextView
+        android:id="@+id/titleTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/saved_sessions"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:gravity="center"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="16dp" />
+
     <!-- RecyclerView for displaying sessions -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerView"
