@@ -14,14 +14,6 @@ class TutorialActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_tutorial)
 
-        val backButton: ImageButton = findViewById(R.id.backButton2)
-
-        backButton.setOnClickListener {
-            val intent = Intent(this, SocialActivity::class.java)
-            startActivity(intent)
-            finish()
-        }
-
         val webView: WebView = findViewById(R.id.tutorialWebView)
         configureWebView(webView)
         webView.loadUrl("https://www.psychi.co.uk/blogs/climbing/7-bouldering-climbing-moves-for-beginners")
