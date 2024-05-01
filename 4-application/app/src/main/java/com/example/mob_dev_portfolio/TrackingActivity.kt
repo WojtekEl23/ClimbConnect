@@ -89,10 +89,8 @@ class TrackingActivity : AppCompatActivity() {
 
     private fun saveSessionData(startTime: String, endTime: String, grade: String, ropeGrade: String, notes: String) {
         val sharedPreferences = getSharedPreferences("SessionData", Context.MODE_PRIVATE)
-
-        // Format the current date and time as a string
         val dateFormat = SimpleDateFormat("yyyy-MM-dd_HH-mm-ss", Locale.getDefault())
-        val sessionId = "Session_${dateFormat.format(System.currentTimeMillis())}"  // E.g., "Session_2024-04-12_14-08-53"
+        val sessionId = "Session_${dateFormat.format(System.currentTimeMillis())}"  // Unique session ID
 
         val sessionInfo = JSONObject().apply {
             put("startTime", startTime)
@@ -107,6 +105,7 @@ class TrackingActivity : AppCompatActivity() {
             apply()
         }
     }
+
 
 
     private fun showTimePickerDialog(onTimeSet: (String) -> Unit) {

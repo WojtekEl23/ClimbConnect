@@ -32,7 +32,7 @@ class SavedTrackingActivity : AppCompatActivity() {
         return sharedPreferences.all.mapNotNull { entry ->
             try {
                 val sessionJson = JSONObject(entry.value as String)
-                val displayText = buildSessionDisplayText(sessionJson)
+                val displayText = buildSessionDisplayText(entry.key, sessionJson)
                 Session(entry.key, displayText)
             } catch (e: Exception) {
                 null
@@ -40,14 +40,14 @@ class SavedTrackingActivity : AppCompatActivity() {
         }.toMutableList()
     }
 
-    private fun buildSessionDisplayText(json: JSONObject): String {
+    private fun buildSessionDisplayText(sessionId: String, json: JSONObject): String {
         val startTime = json.getString("startTime")
         val endTime = json.getString("endTime")
         val grade = json.getString("grade")
         val ropeGrade = json.getString("ropeGrade")
         val notes = json.getString("notes")
 
-        return "Start: $startTime\nEnd: $endTime\nGrade: $grade\nRope Grade: $ropeGrade\nNotes: $notes"
+        return "ID: $sessionId\nStart: $startTime\nEnd: $endTime\nGrade: $grade\nRope Grade: $ropeGrade\nNotes: $notes"
     }
 }
 
