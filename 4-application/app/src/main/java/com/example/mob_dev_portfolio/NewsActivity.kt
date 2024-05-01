@@ -54,12 +54,13 @@ class NewsActivity : AppCompatActivity() {
                     // Set adapter to RecyclerView
                     recyclerView.adapter = NewsAdapter(articles)
                 } else {
+                    // log error
                     Toast.makeText(this@NewsActivity, "Failed to retrieve news: ${response.errorBody()?.string()}", Toast.LENGTH_LONG).show()
                 }
             }
 
             override fun onFailure(call: Call<NewsResponse>, t: Throwable) {
-                Toast.makeText(this@NewsActivity, "An error occurred: ${t.message}", Toast.LENGTH_LONG).show()
+                Toast.makeText(this@NewsActivity, "An error occurred: ${t.message}", Toast.LENGTH_LONG).show() // log error
             }
         })
     }

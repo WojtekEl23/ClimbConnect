@@ -2,6 +2,7 @@ package com.example.mob_dev_portfolio
 
 import android.os.Bundle
 import android.content.Context
+import android.content.Intent
 import android.widget.ImageButton
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -11,15 +12,19 @@ import org.json.JSONObject
 class SavedTrackingActivity : AppCompatActivity() {
 
     private lateinit var recyclerView: RecyclerView
-    private lateinit var backButton: ImageButton
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_saved_tracking)
 
-        backButton = findViewById(R.id.backButton3)
+        val backButton: ImageButton = findViewById(R.id.backButton3)
         recyclerView = findViewById(R.id.recyclerView)
-        backButton.setOnClickListener { finish() }
+
+        backButton.setOnClickListener {
+            val intent = Intent(this, TrackingActivity::class.java)
+            startActivity(intent)
+            finish()
+        }
 
         val sessions = loadSessions()
         val adapter = SessionAdapter(this, sessions)

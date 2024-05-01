@@ -24,7 +24,7 @@ class TrackingActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_tracking)
-       // creating field variables
+       // creating field variables and buttons
         val backButton: ImageButton = findViewById(R.id.backButton)
         val notebookEditText: EditText = findViewById(R.id.notebookEditText)
         val saveButton: Button = findViewById(R.id.saveButton)
