@@ -89,7 +89,7 @@ class MainActivity : AppCompatActivity(), OnMapReadyCallback {
         val url = "https://maps.googleapis.com/maps/api/place/nearbysearch/json" +  // format url to include current location
                 "?location=${location.latitude},${location.longitude}" +
                 "&radius=10000" +  // 10km radius
-                "&keyword=Rock+climbing" +  // keyword
+                "&keyword=Rock+Climbing" +  // keyword
                 "&key=$apiKey"
 
         NetworkUtils().makeHttpRequest(url) { response ->
