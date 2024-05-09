@@ -1,95 +1,97 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".MainActivity">
 
-    <!-- Welcome message -->
-    <TextView
-        android:id="@+id/welcome_message"
+    <RelativeLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="@string/welcome_message"
-        android:textSize="30sp"
-        android:gravity="center"
-        android:padding="16dp"
-        android:layout_marginTop="16dp"
-        android:fontFamily="@font/anton" />
+        android:layout_height="wrap_content">
 
-    <!-- Map container -->
-    <FrameLayout
-        android:id="@+id/map_container"
-        android:layout_width="match_parent"
-        android:layout_height="300dp"
-        android:layout_below="@id/welcome_message"
-        android:layout_marginTop="16dp"
-        android:layout_marginStart="16dp"
-        android:layout_marginEnd="16dp"
-        android:background="@drawable/map_container_border">
-        <fragment
-            android:id="@+id/map"
-            android:name="com.google.android.gms.maps.SupportMapFragment"
+        <!-- Welcome message -->
+        <TextView
+            android:id="@+id/welcome_message"
             android:layout_width="match_parent"
-            android:layout_height="match_parent" />
-    </FrameLayout>
-
-    <!-- Location status -->
-    <TextView
-        android:id="@+id/location_status_text_view"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/location_status"
-        android:layout_centerHorizontal="true"
-        android:layout_below="@id/map_container"
-        android:layout_marginTop="20dp"
-        android:textSize="26sp"
-        android:fontFamily="@font/teko" />
-
-    <!-- Button layout -->
-    <LinearLayout
-        android:id="@+id/button_layout"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:layout_below="@id/location_status_text_view"
-        android:layout_marginTop="16dp"
-        android:layout_marginStart="10dp"
-        android:layout_marginEnd="10dp"
-        android:gravity="center">
-
-        <Button
-            android:id="@+id/tracker_button"
-            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="@string/Tracker_Fragment"
-            android:textSize="16sp"
-            android:padding="10dp"
+            android:text="@string/welcome_message"
+            android:textSize="24sp"
+            android:gravity="center"
+            android:padding="12dp"
+            android:layout_marginTop="12dp"
+            android:fontFamily="@font/anton" />
+
+        <!-- Map container -->
+        <FrameLayout
+            android:id="@+id/map_container"
+            android:layout_width="match_parent"
+            android:layout_height="400dp"
+            android:layout_below="@id/welcome_message"
+            android:layout_marginTop="12dp"
+            android:layout_marginStart="12dp"
+            android:layout_marginEnd="12dp"
+            android:background="@drawable/map_container_border">
+            <fragment
+                android:id="@+id/map"
+                android:name="com.google.android.gms.maps.SupportMapFragment"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+        </FrameLayout>
+
+        <!-- Location status -->
+        <TextView
+            android:id="@+id/location_status_text_view"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/location_status"
+            android:layout_centerHorizontal="true"
+            android:layout_below="@id/map_container"
+            android:layout_marginTop="16dp"
+            android:textSize="20sp"
+            android:fontFamily="@font/teko" />
+
+        <!-- Button layout -->
+        <LinearLayout
+            android:id="@+id/button_layout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_below="@id/location_status_text_view"
+            android:layout_marginTop="32dp"
+            android:layout_marginStart="8dp"
             android:layout_marginEnd="8dp"
-            android:fontFamily="@font/teko" />
+            android:gravity="center">
 
-        <Button
-            android:id="@+id/location_button"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="@string/gym_finder_btn"
-            android:textSize="16sp"
-            android:padding="10dp"
-            android:layout_marginEnd="8dp"
-            android:fontFamily="@font/teko" />
+            <Button
+                android:id="@+id/tracker_button"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/Tracker_Fragment"
+                android:textSize="14sp"
+                android:padding="8dp"
+                android:fontFamily="@font/teko" />
 
-        <Button
-            android:id="@+id/social_button"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="@string/Social_Fragment"
-            android:textSize="16sp"
-            android:padding="10dp"
-            android:fontFamily="@font/teko" />
-    </LinearLayout>
+            <Button
+                android:id="@+id/location_button"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/gym_finder_btn"
+                android:textSize="14sp"
+                android:padding="8dp"
+                android:fontFamily="@font/teko" />
 
-</RelativeLayout>
+            <Button
+                android:id="@+id/social_button"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/Social_Fragment"
+                android:textSize="14sp"
+                android:padding="8dp"
+                android:fontFamily="@font/teko" />
+        </LinearLayout>
 
+    </RelativeLayout>
+</ScrollView>

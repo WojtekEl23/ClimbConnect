@@ -1,146 +1,150 @@
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".TrackingActivity">
 
-    <!-- Back Button -->
-    <ImageButton
-        android:id="@+id/backButton"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:src="@drawable/ic_back_arrow"
-        android:background="?android:attr/selectableItemBackground"
-        android:contentDescription="@string/back_button_description"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        android:layout_marginStart="16dp"
-        android:layout_marginTop="16dp" />
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
 
-    <!-- Notebook Title -->
-    <TextView
-        android:id="@+id/notebookTitle"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:text="@string/notebook_title"
-        android:textSize="30sp"
-        android:textStyle="bold"
-        android:gravity="center"
-        android:fontFamily="@font/anton"
-        android:layout_marginTop="8dp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/backButton" />
+        <!-- Back Button -->
+        <ImageButton
+            android:id="@+id/backButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@drawable/ic_back_arrow"
+            android:background="?android:attr/selectableItemBackground"
+            android:contentDescription="@string/back_button_description"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="16dp" />
 
-    <!-- Start Time Picker -->
-    <EditText
-        android:id="@+id/startTimeEditText"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:hint="@string/start_time"
-        android:focusable="false"
-        android:clickable="true"
-        android:textSize="16sp"
-        android:fontFamily="@font/teko"
-        android:layout_marginTop="16dp"
-        app:layout_constraintTop_toBottomOf="@id/notebookTitle"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:gravity="center" />
+        <!-- Notebook Title -->
+        <TextView
+            android:id="@+id/notebookTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="@string/notebook_title"
+            android:textSize="30sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:fontFamily="@font/anton"
+            android:layout_marginTop="8dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/backButton" />
 
-    <!-- End Time Picker -->
-    <EditText
-        android:id="@+id/endTimeEditText"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:hint="@string/end_time"
-        android:focusable="false"
-        android:clickable="true"
-        android:textSize="16sp"
-        android:fontFamily="@font/teko"
-        android:layout_marginTop="8dp"
-        app:layout_constraintTop_toBottomOf="@id/startTimeEditText"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:gravity="center" />
+        <!-- Start Time Picker -->
+        <EditText
+            android:id="@+id/startTimeEditText"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:hint="@string/start_time"
+            android:focusable="false"
+            android:clickable="true"
+            android:textSize="16sp"
+            android:fontFamily="@font/teko"
+            android:layout_marginTop="16dp"
+            app:layout_constraintTop_toBottomOf="@id/notebookTitle"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:gravity="center" />
 
-    <!-- Grade Spinner -->
-    <Spinner
-        android:id="@+id/gradeSpinner"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:fontFamily="@font/teko"
-        app:layout_constraintTop_toBottomOf="@id/endTimeEditText"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        <!-- End Time Picker -->
+        <EditText
+            android:id="@+id/endTimeEditText"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:hint="@string/end_time"
+            android:focusable="false"
+            android:clickable="true"
+            android:textSize="16sp"
+            android:fontFamily="@font/teko"
+            android:layout_marginTop="8dp"
+            app:layout_constraintTop_toBottomOf="@id/startTimeEditText"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:gravity="center" />
 
-    <!-- Rope Grade Spinner -->
-    <Spinner
-        android:id="@+id/ropeGradeSpinner"
-        android:layout_width="0dp"
-        android:fontFamily="@font/teko"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        app:layout_constraintTop_toBottomOf="@id/gradeSpinner"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        <!-- Grade Spinner -->
+        <Spinner
+            android:id="@+id/gradeSpinner"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:fontFamily="@font/teko"
+            app:layout_constraintTop_toBottomOf="@id/endTimeEditText"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
 
-    <!-- Notebook EditText -->
-    <EditText
-        android:id="@+id/notebookEditText"
-        android:layout_width="0dp"
-        android:layout_height="200dp"
-        android:layout_marginStart="16dp"
-        android:layout_marginTop="8dp"
-        android:layout_marginEnd="16dp"
-        android:fontFamily="@font/teko"
-        android:background="@drawable/edit_text_border"
-        android:gravity="start|top"
-        android:inputType="textMultiLine"
-        android:scrollbars="vertical"
-        android:textSize="16sp"
-        app:layout_constraintTop_toBottomOf="@id/ropeGradeSpinner"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        <!-- Rope Grade Spinner -->
+        <Spinner
+            android:id="@+id/ropeGradeSpinner"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:fontFamily="@font/teko"
+            app:layout_constraintTop_toBottomOf="@id/gradeSpinner"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
 
-    <!-- Save Button -->
-    <Button
-        android:id="@+id/saveButton"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:text="@string/save_button"
-        android:textSize="20sp"
-        android:paddingTop="12dp"
-        android:paddingBottom="12dp"
-        android:fontFamily="@font/teko"
-        app:layout_constraintTop_toBottomOf="@id/notebookEditText"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.5"
-        android:layout_marginTop="16dp"
-        android:layout_marginStart="32dp"
-        android:layout_marginEnd="32dp" />
+        <!-- Notebook EditText -->
+        <EditText
+            android:id="@+id/notebookEditText"
+            android:layout_width="0dp"
+            android:layout_height="200dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginEnd="16dp"
+            android:fontFamily="@font/teko"
+            android:background="@drawable/edit_text_border"
+            android:gravity="start|top"
+            android:inputType="textMultiLine"
+            android:scrollbars="vertical"
+            android:textSize="16sp"
+            app:layout_constraintTop_toBottomOf="@id/ropeGradeSpinner"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
 
-    <!-- View Saved Tracking Button -->
-    <Button
-        android:id="@+id/saved_tracking"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:text="@string/saved_tracking"
-        android:textSize="20sp"
-        android:paddingTop="12dp"
-        android:paddingBottom="12dp"
-        android:fontFamily="@font/teko"
-        app:layout_constraintTop_toBottomOf="@id/saveButton"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.5"
-        android:layout_marginTop="8dp"
-        android:layout_marginStart="32dp"
-        android:layout_marginEnd="32dp" />
+        <!-- Save Button -->
+        <Button
+            android:id="@+id/saveButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="@string/save_button"
+            android:textSize="20sp"
+            android:paddingTop="12dp"
+            android:paddingBottom="12dp"
+            android:fontFamily="@font/teko"
+            app:layout_constraintTop_toBottomOf="@id/notebookEditText"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.5"
+            android:layout_marginTop="16dp"
+            android:layout_marginStart="32dp"
+            android:layout_marginEnd="32dp" />
 
+        <!-- View Saved Tracking Button -->
+        <Button
+            android:id="@+id/saved_tracking"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="@string/saved_tracking"
+            android:textSize="20sp"
+            android:paddingTop="12dp"
+            android:paddingBottom="12dp"
+            android:fontFamily="@font/teko"
+            app:layout_constraintTop_toBottomOf="@id/saveButton"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.5"
+            android:layout_marginTop="8dp"
+            android:layout_marginStart="32dp"
+            android:layout_marginEnd="32dp" />
 
-</androidx.constraintlayout.widget.ConstraintLayout>
-
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>

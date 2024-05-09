@@ -15,21 +15,27 @@
         android:theme="@style/Theme.Mobdevportfolio">
         <activity
             android:name=".VideoActivity"
+            android:screenOrientation="portrait"
             android:exported="false" />
         <activity
             android:name=".TutorialActivity"
+            android:screenOrientation="portrait"
             android:exported="false" />
         <activity
             android:name=".NewsActivity"
+            android:screenOrientation="portrait"
             android:exported="false" />
         <activity
             android:name=".SavedTrackingActivity"
+            android:screenOrientation="portrait"
             android:exported="false" />
         <activity
             android:name=".SocialActivity"
+            android:screenOrientation="portrait"
             android:exported="false" />
         <activity
             android:name=".TrackingActivity"
+            android:screenOrientation="portrait"
             android:exported="false" />
 
         <meta-data
@@ -38,6 +44,7 @@
 
         <activity
             android:name=".MainActivity"
+            android:screenOrientation="portrait"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

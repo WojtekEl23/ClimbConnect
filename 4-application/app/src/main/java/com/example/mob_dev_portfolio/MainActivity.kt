@@ -66,25 +66,8 @@ class MainActivity : AppCompatActivity(), OnMapReadyCallback {
         }
     }
 
-    private fun fetchCurrentLocation() {
-        locationService.getLastLocation(onSuccess = { location ->
-            if (location != null) {
-                val userLatLng = LatLng(location.latitude, location.longitude)
-                mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(userLatLng, 10f)) // set camera
-                mMap.addMarker(MarkerOptions().position(userLatLng).title("Your Location"))
-                locationStatusTextView.text = "Location: ${location.latitude}, ${location.longitude}"  // uses lng lat for last location
-                findNearbyGyms(userLatLng)
-            } else {
-                locationStatusTextView.text = "Location not available"
-            }
-        }, onFailure = {
-            locationStatusTextView.text = "Failed to fetch location"  // error handling if location not found
-        }, onPermissionNeeded = {
-            permissionsHandler.requestLocationPermissions(this)
-        })
-    }
-
     private fun findNearbyGyms(location: LatLng) {
+
         val apiKey = "AIzaSyAx3gyQvB28uaB5Fb7UMMEtpCbj9uUnDdQ"
         val url = "https://maps.googleapis.com/maps/api/place/nearbysearch/json" +  // format url to include current location
                 "?location=${location.latitude},${location.longitude}" +
@@ -95,6 +78,34 @@ class MainActivity : AppCompatActivity(), OnMapReadyCallback {
         NetworkUtils().makeHttpRequest(url) { response ->
             response?.let { handlePlacesResponse(it) }  // make http request to google maps api
         }
+    }
+    private fun fetchCurrentLocation() {
+        Log.d("LocationService", "Fetching current location...")
+
+        locationService.getLastLocation(
+            onSuccess = { location ->
+                if (location != null) {
+                    Log.d("LocationService", "Location fetched successfully: $location")
+
+                    val userLatLng = LatLng(location.latitude, location.longitude)
+                    mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(userLatLng, 10f)) // set camera
+                    mMap.addMarker(MarkerOptions().position(userLatLng).title("Your Location"))
+                    locationStatusTextView.text = "Location: ${location.latitude}, ${location.longitude}"  // uses lng lat for last location
+                    findNearbyGyms(userLatLng)
+                } else {
+                    Log.d("LocationService", "Location is null")
+                    locationStatusTextView.text = "Location not available"
+                }
+            },
+            onFailure = {
+                Log.e("LocationService", "Failed to fetch location")
+                locationStatusTextView.text = "Failed to fetch location"  // error handling if location not found
+            },
+            onPermissionNeeded = {
+                Log.d("LocationService", "Location permission needed")
+                permissionsHandler.requestLocationPermissions(this)
+            }
+        )
     }
 
     private fun handlePlacesResponse(response: String) {
