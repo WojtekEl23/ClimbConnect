@@ -24,7 +24,7 @@
 
 6. **Retrieve Nearby Locations as a List:**
    - After the app restarts, press the "Find Gyms" button again.
-   - The application should retrieve nearby locations and display them as a list.
+   - it should now work as intended
 
 
 
